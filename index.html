@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vision Wardrobe</title>
+    <link rel="stylesheet" href="pages/css/shared.css">
+    <link rel="stylesheet" href="pages/css/home.css">
+    <script type="module" src="pages/js/home.js"></script>
+</head>
+<body data-page="home">
+    <header>
+        <a href="index.html" class="logo">VISION</a>
+        <button class="menu-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+        <nav>
+            <a href="index.html" aria-current="page">Home</a>
+            <a href="pages/html/wardrobe.html">Wardrobe</a>
+            <a href="pages/html/insight.html">New Insight</a>
+            <a href="pages/html/login.html" class="nav-auth">Login</a>
+            <a href="pages/html/signup.html" class="nav-auth nav-signup">Sign Up</a>
+        </nav>
+    </header>
+
+    <main>
+        <p class="breadcrumb">Home &gt; Vision Wardrobe</p>
+
+        <section class="intro">
+            <h1>VISION</h1>
+            <p>Your wardrobe, styled smarter.</p>
+        </section>
+
+        <h2>Color Combinations</h2>
+        <div class="colors" aria-label="Sample color palette">
+            <div class="color color1" title="Forest Green (#315b49)"></div>
+            <div class="color color2" title="Soft Sage (#e2ebe3)"></div>
+            <div class="color color3" title="Warm Beige (#d6cbb5)"></div>
+            <div class="color color4" title="Charcoal Navy (#263547)"></div>
+        </div>
+
+        <h2>How It Works</h2>
+        <section class="steps">
+            <div class="step">
+                <h3>1. Upload</h3>
+                <p>Add photos of your clothes.</p>
+            </div>
+            <div class="step">
+                <h3>2. Organise</h3>
+                <p>Organise your wardrobe.</p>
+            </div>
+            <div class="step">
+                <h3>3. Get Outfits</h3>
+                <p>Discover new combinations.</p>
+            </div>
+        </section>
+
+        <h2>Explore</h2>
+        <section class="features">
+            <a href="pages/html/wardrobe.html" class="card">
+                <div class="image">Wardrobe Image</div>
+                <h3>My Wardrobe →</h3>
+            </a>
+
+            <a href="pages/html/insight.html" class="card">
+                <div class="image">Style Image</div>
+                <h3>New Insight →</h3>
+            </a>
+        </section>
+
+        <section class="ai-section" aria-labelledby="ai-stylist-heading">
+            <div class="ai-toolbar">
+                <div>
+                    <h2 id="ai-stylist-heading">AI Stylist</h2>
+                    <p class="ai-subtitle">Choose an occasion and AI picks your outfit and styling tips from your full wardrobe.</p>
+                </div>
+                <div class="ai-occasion-control">
+                    <label for="occasion-select">Occasion</label>
+                    <select id="occasion-select" aria-label="Occasion for AI outfit and tips">
+                        <option value="everyday wear">Everyday</option>
+                        <option value="casual hangout">Casual</option>
+                        <option value="office work">Office</option>
+                        <option value="formal event">Formal</option>
+                        <option value="party or dinner">Party / Dinner</option>
+                        <option value="traditional festive">Traditional</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="AI">
+                <div class="today">
+                    <div class="ai-card-header">
+                        <h3>Today Outfit</h3>
+                        <button type="button" id="refresh-outfit-btn" class="ai-action-btn">New AI Outfit</button>
+                    </div>
+                    <div class="pic" id="today-outfit-grid">
+                        <div class="pic_s">Image</div>
+                        <div class="pic_s">Image</div>
+                        <div class="pic_s">Image</div>
+                    </div>
+                    <p id="today-outfit-reason"></p>
+                    <p id="today-outfit-summary"></p>
+                    <p id="outfit-status" class="ai-status" role="status" aria-live="polite"></p>
+                </div>
+
+                <div class="tips">
+                    <div class="ai-card-header tips-header">
+                        <h3>Tips</h3>
+                        <button type="button" id="refresh-tips-btn" class="ai-action-btn">Get AI Tips</button>
+                    </div>
+                    <ul class="tip" id="ai-tips-list">
+                        <li>Stick to 2–3 main colors in your outfit. Neutral shades like black, white, beige, and navy are easy to combine.</li>
+                        <li>Wear clothes that fit your body comfortably. The right fit makes even a simple outfit look stylish and polished.</li>
+                        <li>Complete your look with a watch, belt, sunglasses, or a bag. A few well-chosen accessories can make a big difference.</li>
+                    </ul>
+                    <p id="tips-status" class="ai-status" role="status" aria-live="polite"></p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>© Vision Wardrobe</p>
+    </footer>
+</body>
+</html>

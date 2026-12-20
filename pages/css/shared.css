@@ -1,0 +1,167 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f5f7f3;
+    color: #26352d;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+header {
+    background: white;
+    padding: 20px 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #ddd;
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: bold;
+    color: #315b49;
+    text-decoration: none;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+nav a {
+    text-decoration: none;
+    color: #315b49;
+    padding: 9px 13px;
+    border-radius: 6px;
+    font-size: 15px;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+nav a:hover,
+nav a[aria-current="page"] {
+    background: #e2ebe3;
+    font-weight: bold;
+}
+
+nav a.nav-signup {
+    background: #315b49;
+    color: #ffffff;
+    font-weight: bold;
+}
+
+nav a.nav-signup:hover,
+nav a.nav-signup[aria-current="page"] {
+    background: #254638;
+    color: #ffffff;
+}
+
+.nav-user {
+    font-size: 14px;
+    font-weight: bold;
+    color: #315b49;
+    padding: 8px 12px;
+    background: #e2ebe3;
+    border-radius: 6px;
+}
+
+.nav-logout-btn {
+    background: transparent;
+    border: 1px solid #315b49;
+    color: #315b49;
+    padding: 8px 12px;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.nav-logout-btn:hover:not(:disabled) {
+    background: #315b49;
+    color: #ffffff;
+}
+
+.nav-logout-btn:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+
+.menu-toggle {
+    display: none;
+    background: #315b49;
+    color: white;
+    border: none;
+    padding: 9px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+main {
+    flex: 1;
+    max-width: 1100px;
+    width: 100%;
+    margin: 30px auto;
+    padding: 20px;
+}
+
+main h1 {
+    margin-bottom: 10px;
+}
+
+.intro {
+    color: #66736b;
+    line-height: 1.6;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    background: white;
+    color: #777;
+    margin-top: 40px;
+    border-top: 1px solid #ddd;
+}
+
+@media (max-width: 760px) {
+    header {
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    header nav {
+        display: none;
+        width: 100%;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 6px;
+    }
+
+    header nav.active {
+        display: flex;
+    }
+
+    header nav a,
+    header nav .nav-logout-btn,
+    header nav .nav-user {
+        display: block;
+        text-align: left;
+    }
+}
+
+@media (max-width: 500px) {
+    main {
+        padding: 15px;
+    }
+}

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Wardrobe | VISION</title>
+    <link rel="stylesheet" href="../css/shared.css">
+    <link rel="stylesheet" href="../css/wardrobe.css">
+    <script type="module" src="../js/wardrobe.js"></script>
+</head>
+<body data-page="wardrobe">
+    <header>
+        <a href="../../index.html" class="logo">VISION</a>
+        <button class="menu-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+        <nav>
+            <a href="../../index.html">Home</a>
+            <a href="wardrobe.html" aria-current="page">Wardrobe</a>
+            <a href="insight.html">New Insight</a>
+            <a href="login.html" class="nav-auth">Login</a>
+            <a href="signup.html" class="nav-auth nav-signup">Sign Up</a>
+        </nav>
+    </header>
+
+    <main>
+        <h1>My Wardrobe</h1>
+
+        <p class="intro">
+            All your clothing items in one place. Select items to build an outfit
+            and calculate its total value.
+        </p>
+
+        <section class="controls">
+            <div class="filters" id="filter-buttons">
+                <button class="active" data-category="All" type="button">All</button>
+                <button data-category="Shirts" type="button">Shirts</button>
+                <button data-category="Pants" type="button">Pants</button>
+                <button data-category="Shoes" type="button">Shoes</button>
+                <button data-category="Footwear" type="button">Footwear</button>
+                <button data-category="Outerwear" type="button">Outerwear</button>
+                <button data-category="Accessories" type="button">Accessories</button>
+            </div>
+
+            <div class="sorting">
+                <label for="sort-options">Sort by:</label>
+                <select id="sort-options">
+                    <option value="default">Default</option>
+                    <option value="az">Name: A to Z</option>
+                    <option value="za">Name: Z to A</option>
+                    <option value="low-high">Price: Low to High</option>
+                    <option value="high-low">Price: High to Low</option>
+                </select>
+            </div>
+        </section>
+
+        <div class="summary-bar">
+            <div class="wardrobe-summary" id="wardrobe-summary">
+                Selected Items: 0 | Total Outfit Value: Rs. 0
+            </div>
+            <button type="button" class="clear-btn" id="clear-selection" hidden>
+                Clear Selection
+            </button>
+        </div>
+
+        <p class="status-message" id="status-message" role="status" aria-live="polite"></p>
+        <section class="clothes" id="wardrobe-grid"></section>
+    </main>
+
+    <footer>
+        <p>© Vision Wardrobe</p>
+    </footer>
+</body>
+</html>

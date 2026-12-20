@@ -1,0 +1,227 @@
+.controls {
+    margin: 25px 0;
+}
+
+.filters {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 18px;
+}
+
+.filters button {
+    padding: 10px 15px;
+    background: white;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    cursor: pointer;
+    color: #315b49;
+}
+
+.filters button:hover,
+.filters button.active {
+    background: #315b49;
+    color: white;
+}
+
+.sorting {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.sorting label {
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.sorting select {
+    padding: 9px 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    background: white;
+    color: #315b49;
+    cursor: pointer;
+}
+
+.summary-bar {
+    display: flex;
+    align-items: stretch;
+    gap: 12px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+
+.wardrobe-summary {
+    flex: 1;
+    min-width: 240px;
+    padding: 12px 16px;
+    background: white;
+    border-left: 4px solid #315b49;
+    border-top: 1px solid #ddd;
+    border-right: 1px solid #ddd;
+    border-bottom: 1px solid #ddd;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: bold;
+    color: #315b49;
+    line-height: 1.6;
+}
+
+.clear-btn {
+    padding: 10px 16px;
+    background: white;
+    color: #315b49;
+    border: 1px solid #315b49;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.clear-btn:hover {
+    background: #e2ebe3;
+}
+
+.status-message {
+    color: #66736b;
+    font-size: 14px;
+    margin-bottom: 14px;
+}
+
+.status-message.error {
+    color: #a63232;
+    font-weight: bold;
+}
+
+.status-message:empty {
+    display: none;
+}
+
+.clothes {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.clothing {
+    padding: 12px;
+    background: white;
+    border: 2px solid #ddd;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: border-color 0.2s ease, background-color 0.2s ease;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.clothing:hover,
+.clothing:focus-visible {
+    border-color: #8da7bd;
+    outline: none;
+}
+
+.clothing.selected {
+    border-color: #315b49;
+    background: #e2ebe3;
+}
+
+.clothing .image {
+    width: 100%;
+    height: 170px;
+    background: #e4ebe2;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    color: #315b49;
+    font-weight: bold;
+    text-align: center;
+    padding: 8px;
+}
+
+.clothing .image img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.clothing h3 {
+    margin: 12px 0 8px;
+}
+
+.clothing p {
+    font-size: 13px;
+    color: #777;
+    margin-bottom: 5px;
+}
+
+.clothing .card-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: auto;
+    padding-top: 8px;
+    gap: 8px;
+}
+
+.clothing .price {
+    font-weight: bold;
+    color: #315b49;
+    font-size: 15px;
+    margin-bottom: 0;
+}
+
+.delete-btn {
+    background: transparent;
+    border: 1px solid #d5b4b4;
+    color: #a63232;
+    padding: 5px 10px;
+    border-radius: 6px;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.delete-btn:hover {
+    background: #f9e6e6;
+}
+
+.delete-btn:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+.empty-state {
+    grid-column: 1 / -1;
+    background: white;
+    border: 1px dashed #ccc;
+    border-radius: 10px;
+    padding: 32px 20px;
+    text-align: center;
+    color: #66736b;
+}
+
+.empty-state a {
+    color: #315b49;
+    font-weight: bold;
+}
+
+@media (max-width: 800px) {
+    .clothes {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 700px) {
+    .sorting {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+
+@media (max-width: 500px) {
+    .clothes {
+        grid-template-columns: 1fr;
+    }
+}
