@@ -1,8 +1,7 @@
-import { generateText } from "ai";
 import {
     formatWardrobeForPrompt,
-    getAiModel,
-    hasAiCredentials,
+    generateAiText,
+    getAiConfig,
     loadAllWardrobeItems,
     readRequestOccasion
 } from "./_lib/ai.js";
@@ -64,16 +63,16 @@ export default async function handler(req, res) {
 
     const { occasion } = readRequestOccasion(req);
 
-    if (!hasAiCredentials()) {
+    const aiConfig = getAiConfig();
+    if (!aiConfig) {
         return res.status(200).json({
             tips: DEFAULT_TIPS,
             source: "default",
             notice:
-                "Showing default tips. Add AI_GATEWAY_API_KEY (or deploy on Vercel) to enable live AI tips."
+                "Showing default tips. Add GEMINI_API_KEY or GROQ_API_KEY to enable free live AI tips."
         });
     }
 
-    const model = getAiModel();
     const wardrobeItems = await getWardrobeItemsForTips();
     const wardrobeCatalog = formatWardrobeForPrompt(wardrobeItems, { includeIds: false });
 
@@ -91,10 +90,10 @@ export default async function handler(req, res) {
     ].join("\n");
 
     try {
-        const { text } = await generateText({
-            model,
+        const { text, provider, providerLabel, model } = await generateAiText({
             prompt,
-            maxOutputTokens: 280
+            maxOutputTokens: 1024,
+            jsonMode: true
         });
 
         const tips = parseTipsResponse(text);
@@ -103,22 +102,28 @@ export default async function handler(req, res) {
             return res.status(200).json({
                 tips: DEFAULT_TIPS,
                 source: "fallback",
-                notice: "AI returned an empty response. Showing default tips."
+                notice: `${providerLabel} returned an empty response. Showing default tips.`
             });
         }
 
         return res.status(200).json({
             tips,
             source: "ai",
+            provider,
+            providerLabel,
             model,
             usedWardrobeCount: wardrobeItems.length
         });
     } catch (error) {
-        console.error("[VISION AI] generateText failed:", error);
+        console.error(`[VISION AI] Tips ${aiConfig.providerLabel} request failed:`, error);
+        const notice =
+            error?.status === 429
+                ? `${aiConfig.providerLabel} free-tier rate limit reached. Showing default tips.`
+                : `Could not reach ${aiConfig.providerLabel}. Showing default tips.`;
         return res.status(200).json({
             tips: DEFAULT_TIPS,
             source: "fallback",
-            notice: "Could not reach Vercel AI Gateway. Showing default tips."
+            notice
         });
     }
 }

@@ -1,8 +1,7 @@
-import { generateText } from "ai";
 import {
     formatWardrobeForPrompt,
-    getAiModel,
-    hasAiCredentials,
+    generateAiText,
+    getAiConfig,
     loadAllWardrobeItems,
     readRequestOccasion
 } from "./_lib/ai.js";
@@ -235,7 +234,8 @@ export default async function handler(req, res) {
 
     const fallbackItems = pickFallbackOutfit(wardrobeItems, occasion, { excludeIds });
 
-    if (!hasAiCredentials()) {
+    const aiConfig = getAiConfig();
+    if (!aiConfig) {
         return res.status(200).json({
             items: fallbackItems,
             occasion,
@@ -243,11 +243,10 @@ export default async function handler(req, res) {
             source: "default",
             usedWardrobeCount: wardrobeItems.length,
             notice:
-                "Showing smart wardrobe match. Add AI_GATEWAY_API_KEY (or deploy on Vercel) for live AI outfit picks."
+                "Showing smart wardrobe match. Add GEMINI_API_KEY or GROQ_API_KEY for live free AI outfit picks."
         });
     }
 
-    const model = getAiModel();
     const wardrobeCatalog = formatWardrobeForPrompt(wardrobeItems, { includeIds: true });
     const targetCount = Math.min(3, wardrobeItems.length);
     const excludeNote =
@@ -270,10 +269,10 @@ export default async function handler(req, res) {
         .join("\n");
 
     try {
-        const { text } = await generateText({
-            model,
+        const { text, provider, providerLabel, model } = await generateAiText({
             prompt,
-            maxOutputTokens: 320
+            maxOutputTokens: 1024,
+            jsonMode: true
         });
 
         const parsed = parseOutfitResponse(text, wardrobeItems, occasion);
@@ -285,7 +284,7 @@ export default async function handler(req, res) {
                 reason: `Matched from your wardrobe for ${occasion}.`,
                 source: "fallback",
                 usedWardrobeCount: wardrobeItems.length,
-                notice: "AI returned an invalid outfit format. Showing smart wardrobe match."
+                notice: `${providerLabel} returned an invalid outfit format. Showing smart wardrobe match.`
             });
         }
 
@@ -296,18 +295,24 @@ export default async function handler(req, res) {
                 parsed.reason ||
                 `AI selected these pieces from your wardrobe for ${occasion}.`,
             source: "ai",
+            provider,
+            providerLabel,
             model,
             usedWardrobeCount: wardrobeItems.length
         });
     } catch (error) {
-        console.error("[VISION AI] Outfit generateText failed:", error);
+        console.error(`[VISION AI] Outfit ${aiConfig.providerLabel} request failed:`, error);
+        const notice =
+            error?.status === 429
+                ? `${aiConfig.providerLabel} free-tier rate limit reached. Showing smart wardrobe match.`
+                : `Could not reach ${aiConfig.providerLabel}. Showing smart wardrobe match.`;
         return res.status(200).json({
             items: fallbackItems,
             occasion,
             reason: `Matched from your wardrobe for ${occasion}.`,
             source: "fallback",
             usedWardrobeCount: wardrobeItems.length,
-            notice: "Could not reach Vercel AI Gateway. Showing smart wardrobe match."
+            notice
         });
     }
 }

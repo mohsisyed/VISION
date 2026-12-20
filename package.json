@@ -9,7 +9,6 @@
     "seed": "node scripts/seed.js"
   },
   "dependencies": {
-    "ai": "^7.1.15",
     "mongodb": "^7.10.1"
   },
   "engines": {

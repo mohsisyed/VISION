@@ -114,7 +114,8 @@ async function loadAiOutfit({ occasion = "everyday wear", userTriggered = false,
                     ? ` from ${data.usedWardrobeCount} wardrobe items`
                     : "";
             statusEl.className = "ai-status ai-active";
-            statusEl.textContent = `Picked by Vercel AI (${data.model})${countText}.`;
+            const providerName = data.providerLabel || "AI";
+            statusEl.textContent = `Picked by ${providerName} (${data.model})${countText}.`;
         } else {
             statusEl.className = "ai-status";
             statusEl.textContent = data.notice || "Showing smart wardrobe match.";
@@ -144,8 +145,8 @@ async function loadAiTips({ occasion = "everyday wear", userTriggered = false } 
     button.textContent = "Loading...";
     status.className = "ai-status";
     status.textContent = userTriggered
-        ? `Asking Vercel AI for ${occasion} tips...`
-        : "Checking Vercel AI tips...";
+        ? `Asking AI for ${occasion} tips...`
+        : "Checking AI tips...";
 
     try {
         const response = await fetch("/api/tips", {
@@ -177,8 +178,9 @@ async function loadAiTips({ occasion = "everyday wear", userTriggered = false } 
                 data.usedWardrobeCount > 0
                     ? ` using ${data.usedWardrobeCount} wardrobe items`
                     : "";
+            const providerName = data.providerLabel || "AI";
             status.className = "ai-status ai-active";
-            status.textContent = `Powered by Vercel AI (${data.model})${wardrobeNote}.`;
+            status.textContent = `Powered by ${providerName} (${data.model})${wardrobeNote}.`;
         } else {
             status.className = "ai-status";
             status.textContent = data.notice || "Showing default styling tips.";
