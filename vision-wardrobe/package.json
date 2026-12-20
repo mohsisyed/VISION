@@ -1,0 +1,17 @@
+{
+  "name": "vision-wardrobe",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "VISION Wardrobe app powered by MongoDB and Vercel Serverless Functions",
+  "scripts": {
+    "dev": "vercel dev",
+    "seed": "node scripts/seed.js"
+  },
+  "dependencies": {
+    "mongodb": "^7.10.1"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
